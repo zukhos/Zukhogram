@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zukhogram</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <section id="authView" class="auth-view">
+        <div class="welcome">
+          <div class="logo">Z</div>
+          <h1>Добро пожаловать в Zukhogram</h1>
+          <p>Простой мессенджер для текста, файлов и папок на вашем FastAPI-сервере.</p>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <label>
+            Ник
+            <input id="nicknameInput" minlength="2" maxlength="32" autocomplete="username" required />
+          </label>
+          <label>
+            Пароль
+            <input id="passwordInput" type="password" autocomplete="current-password" required />
+          </label>
+          <div class="auth-actions">
+            <button type="submit">Войти</button>
+            <button id="registerButton" type="button" class="secondary">Зарегистрироваться</button>
+          </div>
+          <p id="authStatus" class="status"></p>
+        </form>
+      </section>
+
+      <section id="appView" class="app-view hidden">
+        <aside class="sidebar">
+          <div class="sidebar-header">
+            <div>
+              <div class="muted">Вы вошли как</div>
+              <strong id="meLabel"></strong>
+            </div>
+            <button id="logoutButton" class="icon-button" title="Выйти">×</button>
+          </div>
+
+          <div class="sidebar-actions">
+            <button id="refreshButton" class="secondary">Обновить</button>
+            <button id="exportButton" class="secondary">Скачать почту</button>
+          </div>
+
+          <input id="userSearchInput" class="search" placeholder="Поиск пользователей" />
+          <div id="usersList" class="users-list"></div>
+        </aside>
+
+        <section class="chat">
+          <header class="chat-header">
+            <div>
+              <div class="muted">Чат</div>
+              <h2 id="chatTitle">Выберите пользователя</h2>
+            </div>
+            <div id="chatSubtitle" class="muted"></div>
+          </header>
+
+          <div id="messagesList" class="messages-list"></div>
+
+          <form id="messageForm" class="composer">
+            <textarea id="messageTextInput" rows="2" placeholder="Сообщение"></textarea>
+            <div class="composer-tools">
+              <label class="file-button">
+                Файл
+                <input id="fileInput" type="file" multiple />
+              </label>
+              <label class="file-button">
+                Папка
+                <input id="folderInput" type="file" webkitdirectory directory multiple />
+              </label>
+              <button id="sendButton" type="submit">Отправить</button>
+            </div>
+            <div id="filesSummary" class="files-summary"></div>
+            <p id="messageStatus" class="status"></p>
+          </form>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
